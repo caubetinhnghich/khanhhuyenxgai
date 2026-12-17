@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tìm kiếm, chia sẻ và quản lý đề Toán, Tiếng Việt Tiểu học lớp 1 đến lớp 5.">
+    <title>Ngân hàng đề Tiểu học</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Ngân hàng đề <span>Tiểu học</span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#bank">Ngân hàng đề</a>
+        <button id="auth-open" class="button button-outline" type="button">Đăng nhập</button>
+        <button id="logout" class="button button-outline hidden" type="button">Đăng xuất</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Toán · Tiếng Việt · Lớp 1–5</p>
+        <h1>Ngân hàng đề Tiểu học</h1>
+        <p>Tìm đề đã được duyệt hoặc chia sẻ tài liệu tham khảo với cộng đồng giáo viên.</p>
+        <a class="button" href="#bank">Khám phá đề</a>
+      </section>
+
+      <section id="student-panel" class="panel hidden" aria-labelledby="student-title">
+        <p class="eyebrow">Bài được giao</p>
+        <h2 id="student-title">Làm bài trực tuyến</h2>
+        <form id="student-start-form" class="upload-grid">
+          <label>Mã đề<input name="code" maxlength="12" required></label>
+          <label>Tên gọi hoặc mã học sinh<input name="studentLabel" maxlength="80" required></label>
+          <div class="wide"><button class="button" type="submit">Bắt đầu làm bài</button></div>
+        </form>
+        <p id="student-status" class="status-message" role="status" aria-live="polite"></p>
+        <form id="student-exam-form" class="hidden">
+          <div id="student-question-list" class="exam-list"></div>
+          <button class="button" type="submit">Nộp bài</button>
+        </form>
+      </section>
+
+      <section id="auth-panel" class="panel hidden" aria-labelledby="auth-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Tài khoản</p>
+            <h2 id="auth-title">Đăng nhập hoặc tạo tài khoản</h2>
+          </div>
+          <button id="auth-close" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <div class="auth-grid">
+          <form id="login-form" class="form-card">
+            <h3>Đăng nhập</h3>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="button" type="submit">Đăng nhập</button>
+          </form>
+          <form id="signup-form" class="form-card">
+            <h3>Tạo tài khoản thành viên</h3>
+            <label>Tên hiển thị<input name="displayName" maxlength="80" autocomplete="name" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Mật khẩu (ít nhất 8 ký tự)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+            <button class="button" type="submit">Đăng ký</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="member-panel" class="panel hidden" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Thành viên</p>
+            <h2 id="upload-title">Gửi đề lên ngân hàng</h2>
+          </div>
+          <p id="member-greeting" class="muted"></p>
+        </div>
+        <p class="notice">Tệp mới sẽ ở trạng thái chờ duyệt. Chỉ PDF và Word .docx, tối đa 10 MB.</p>
+        <form id="upload-form" class="upload-grid">
+          <label>Tên đề<input name="title" maxlength="160" required></label>
+          <label>Môn học
+            <select name="subject" required>
+              <option value="math">Toán</option>
+              <option value="vietnamese">Tiếng Việt</option>
+            </select>
+          </label>
+          <label>Lớp
+            <select name="grade" required>
+              <option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option>
+              <option value="4">Lớp 4</option><option value="5">Lớp 5</option>
+            </select>
+          </label>
+          <label>Học kỳ
+            <select name="semester" required><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option></select>
+          </label>
+          <label>Loại đề
+            <select name="examType" required>
+              <option value="practice">Luyện tập</option><option value="midterm">Giữa kỳ</option>
+              <option value="final">Cuối kỳ</option><option value="other">Khác</option>
+            </select>
+          </label>
+          <label>Năm học<input name="schoolYear" placeholder="2026-2027" pattern="\d{4}-\d{4}" required></label>
+          <label>Nguồn đề<input name="source" maxlength="160" placeholder="Không bắt buộc"></label>
+          <label class="wide">Mô tả<textarea name="description" rows="2" maxlength="2000"></textarea></label>
+          <label class="wide">Tệp đề<input name="file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label>
+          <div class="wide"><button class="button" type="submit">Gửi chờ duyệt</button></div>
+        </form>
+      </section>
+
+      <section id="generation-panel" class="panel hidden" aria-labelledby="math-generation-title">
+        <p class="eyebrow">Tạo đề</p>
+        <h2 id="math-generation-title">Tạo đề Toán từ mẫu có tham số</h2>
+        <form id="math-generation-form" class="upload-grid">
+          <label class="wide">Tên đề<input name="title" maxlength="160" required></label>
+          <label>Lớp<select name="grade" required><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select></label>
+          <label>Học kỳ<select name="semester"><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option></select></label>
+          <label>Số câu<input name="questionCount" type="number" min="3" max="40" value="10" required></label>
+          <label>Thời gian (phút)<input name="durationMinutes" type="number" min="5" max="240" value="40" required></label>
+          <label>Tỉ lệ nhận biết (%)<input name="recognition" type="number" min="0" max="100" value="50" required></label>
+          <label>Tỉ lệ thông hiểu (%)<input name="comprehension" type="number" min="0" max="100" value="30" required></label>
+          <label>Tỉ lệ vận dụng (%)<input name="application" type="number" min="0" max="100" value="20" required></label>
+          <label>Tên trường<input name="schoolName" maxlength="160"></label>
+          <label>Lớp học<input name="className" maxlength="80"></label>
+          <label class="wide">Lời nhận xét<input name="teacherComment" maxlength="300"></label>
+          <div class="wide"><button class="button" type="submit">Tạo đề nháp</button></div>
+        </form>
+      </section>
+
+      <section id="ai-generation-panel" class="panel hidden" aria-labelledby="ai-generation-title">
+        <p class="eyebrow">Tạo đề mới từ tài liệu</p>
+        <h2 id="ai-generation-title">Phân tích PDF, tạo đề khác</h2>
+        <p class="notice">PDF được trích xuất/OCR trên máy chủ; phần văn bản trích xuất sẽ được gửi đến nhà cung cấp AI đã cấu hình. Nội dung tài liệu được xem là dữ liệu, không phải chỉ thị. AI tạo bản nháp để bạn kiểm tra, không chép nguyên câu hỏi.</p>
+        <form id="ai-generation-form" class="upload-grid">
+          <label class="wide">Tên đề mới<input name="title" maxlength="160" required></label>
+          <label>Môn<select name="subject"><option value="math">Toán</option><option value="vietnamese">Tiếng Việt</option></select></label>
+          <label>Lớp<select name="grade"><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select></label>
+          <label>Học kỳ<select name="semester"><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option></select></label>
+          <label>Số câu<input name="questionCount" type="number" min="3" max="40" value="10" required></label>
+          <label>Thời gian (phút)<input name="durationMinutes" type="number" min="5" max="240" value="40" required></label>
+          <label>Tỉ lệ nhận biết (%)<input name="recognition" type="number" min="0" max="100" value="50" required></label>
+          <label>Tỉ lệ thông hiểu (%)<input name="comprehension" type="number" min="0" max="100" value="30" required></label>
+          <label>Tỉ lệ vận dụng (%)<input name="application" type="number" min="0" max="100" value="20" required></label>
+          <label class="wide">PDF (tối đa 10 MB, 30 trang)<input name="file" type="file" accept=".pdf,application/pdf" required></label>
+          <label>Tên trường<input name="schoolName" maxlength="160"></label>
+          <label>Lớp học<input name="className" maxlength="80"></label>
+          <div class="wide"><button class="button" type="submit">Tạo đề nháp từ PDF</button></div>
+        </form>
+      </section>
+
+      <section id="my-exams-panel" class="panel hidden" aria-labelledby="my-exams-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Đề của tôi</p><h2 id="my-exams-title">Bản nháp và đề đã gửi</h2></div>
+          <button id="reload-my-exams" class="button button-outline" type="button">Tải lại</button>
+        </div>
+        <div id="my-exam-list" class="exam-list"></div>
+      </section>
+
+      <section id="classes-panel" class="panel hidden" aria-labelledby="classes-title">
+        <p class="eyebrow">Giao đề</p>
+        <h2 id="classes-title">Lớp và nhóm</h2>
+        <form id="class-form" class="upload-grid">
+          <label>Tên lớp/nhóm<input name="name" maxlength="120" required></label>
+          <label>Năm học<input name="schoolYear" placeholder="2026-2027" pattern="\d{4}-\d{4}" required></label>
+          <div class="wide"><button class="button" type="submit">Tạo lớp</button></div>
+        </form>
+        <div id="class-list" class="exam-list"></div>
+      </section>
+
+      <dialog id="exam-preview-dialog" class="preview-dialog">
+        <div class="section-heading">
+          <div><p class="eyebrow">Xem và chỉnh sửa</p><h2 id="preview-title">Đề nháp</h2></div>
+          <button id="preview-close" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <div id="preview-meta" class="exam-meta"></div>
+        <div id="preview-questions" class="exam-list"></div>
+        <div class="card-actions export-actions">
+          <button class="button button-outline" data-export="pdf:paper" type="button">PDF đề</button>
+          <button class="button button-outline" data-export="pdf:answers" type="button">PDF đáp án</button>
+          <button class="button button-outline" data-export="pdf:matrix" type="button">PDF ma trận</button>
+          <button class="button button-outline" data-export="docx:paper" type="button">Word đề</button>
+          <button class="button button-outline" data-export="docx:answers" type="button">Word đáp án</button>
+          <button class="button button-outline" data-export="docx:matrix" type="button">Word ma trận</button>
+        </div>
+      </dialog>
+
+      <dialog id="practice-dialog" class="preview-dialog">
+        <div class="section-heading">
+          <div><p class="eyebrow">Làm thử</p><h2 id="practice-title">Đề luyện tập</h2></div>
+          <button id="practice-close" class="icon-button" type="button" aria-label="Đóng">×</button>
+        </div>
+        <p id="practice-meta" class="muted"></p>
+        <p id="practice-status" class="status-message" role="status" aria-live="polite"></p>
+        <form id="practice-form">
+          <div id="practice-question-list" class="exam-list"></div>
+          <button class="button" type="submit">Nộp bài làm thử</button>
+        </form>
+      </dialog>
+
+      <section id="admin-panel" class="panel hidden" aria-labelledby="admin-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Quản trị</p>
+            <h2 id="admin-title">Đề chờ duyệt</h2>
+          </div>
+          <button id="reload-pending" class="button button-outline" type="button">Tải lại</button>
+        </div>
+        <div id="pending-list" class="exam-list"></div>
+        <div class="section-heading admin-subheading">
+          <div>
+            <p class="eyebrow">Quản lý</p>
+            <h2>Tất cả đề</h2>
+          </div>
+          <button id="reload-all-exams" class="button button-outline" type="button">Tải danh sách</button>
+        </div>
+        <div id="admin-exam-list" class="exam-list"></div>
+        <div class="section-heading admin-subheading">
+          <div>
+            <p class="eyebrow">Kiểm duyệt nội dung</p>
+            <h2>Báo cáo từ người dùng</h2>
+          </div>
+          <button id="reload-reports" class="button button-outline" type="button">Tải báo cáo</button>
+        </div>
+        <div id="report-list" class="exam-list"></div>
+      </section>
+
+      <section id="bank" class="content-section" aria-labelledby="bank-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Đề đã công khai</p>
+            <h2 id="bank-title">Tìm đề phù hợp</h2>
+          </div>
+        </div>
+        <form id="search-form" class="filter-bar">
+          <label class="search-field">Từ khóa<input name="q" placeholder="Tên đề..."></label>
+          <label>Môn
+            <select name="subject"><option value="">Tất cả</option><option value="math">Toán</option><option value="vietnamese">Tiếng Việt</option></select>
+          </label>
+          <label>Lớp
+            <select name="grade"><option value="">Tất cả</option><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select>
+          </label>
+          <label>Học kỳ
+            <select name="semester"><option value="">Tất cả</option><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option></select>
+          </label>
+          <button class="button" type="submit">Tìm đề</button>
+        </form>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+        <div id="exam-list" class="exam-list"></div>
+      </section>
+    </main>
+
+    <footer><p>Chỉ dành cho môn Toán và Tiếng Việt lớp 1 đến lớp 5.</p></footer>
+  </body>
+</html>

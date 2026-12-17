@@ -1,0 +1,29 @@
+{
+  "name": "exam-bank-primary",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ngân hàng đề Tiểu học — Toán và Tiếng Việt lớp 1–5",
+  "main": "server/src/index.js",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node --watch server/src/index.js",
+    "test": "node --test server/test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@supabase/supabase-js": "^2.57.0",
+    "docx": "^9.17.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "pdfjs-dist": "^6.5.438",
+    "pdfmake": "^0.3.16",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.1.5"
+  }
+}
