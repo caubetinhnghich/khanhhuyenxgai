@@ -2,7 +2,6 @@ const crypto = require('node:crypto');
 const express = require('express');
 const { z } = require('zod');
 const { createQuestion } = require('../services/math-generator');
-const { createTextVariation } = require('../services/question-variation');
 const { isRepeatedQuestion, sha256 } = require('../services/question-content');
 const {
   assignmentSchema,
@@ -12,7 +11,7 @@ const {
   submitAnswersSchema,
 } = require('../validation-assignments');
 
-function createClassAssignmentRouter({ auth, publicClient, provider, studentLimiter, logger }) {
+function createClassAssignmentRouter({ auth, publicClient, studentLimiter, logger }) {
   const router = express.Router();
 
   router.get('/classes', auth.requireAuth, auth.requireRole(null), async (req, res, next) => {
@@ -118,23 +117,6 @@ function createClassAssignmentRouter({ auth, publicClient, provider, studentLimi
             candidate = createQuestion(template, exam.grade, exam.semester, original.difficulty_level);
             candidate.points = original.points;
             candidate.source_question_id = original.id;
-          } else if (provider && exam.subject === 'vietnamese' && topic) {
-            try {
-              candidate = await createTextVariation({
-                provider,
-                question: original,
-                topic,
-                grade: exam.grade,
-                semester: exam.semester,
-                sourceText: original.stimulus || original.prompt,
-              });
-              candidate.points = original.points;
-              candidate.topic_id = original.topic_id;
-              candidate.source_question_id = original.id;
-            } catch (error) {
-              logger.error('Failed to regenerate repeated Vietnamese question', { message: error.message });
-              continue;
-            }
           } else {
             break;
           }

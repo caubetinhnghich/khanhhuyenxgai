@@ -19,10 +19,6 @@ function loadConfig(env = process.env) {
     supabaseAnonKey: env.SUPABASE_ANON_KEY,
     supabaseOrigin,
     uploadLimitBytes: 10 * 1024 * 1024,
-    aiBaseUrl: env.AI_BASE_URL || 'https://api.openai.com/v1',
-    aiApiKey: env.AI_API_KEY || '',
-    aiModel: env.AI_MODEL || '',
-    ocrCachePath: env.OCR_CACHE_PATH || undefined,
   };
 }
 

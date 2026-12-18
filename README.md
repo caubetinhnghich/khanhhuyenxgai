@@ -1,6 +1,6 @@
 # Ngân hàng đề Tiểu học
 
-Ứng dụng responsive để tìm, thử, tạo, lưu và giao đề Toán/Tiếng Việt cho lớp 1–5. Frontend dùng HTML/CSS/JavaScript thuần; backend dùng Node.js/Express; dữ liệu, xác thực và tệp dùng Supabase.
+Ứng dụng responsive để tìm, thử, tạo, lưu và giao đề Toán/Tiếng Việt cho lớp 1–5. Frontend dùng HTML/CSS/JavaScript thuần; backend dùng Node.js/Express; dữ liệu, xác thực và tệp dùng Supabase. Không sử dụng AI hay OCR.
 
 ## Yêu cầu
 
@@ -49,25 +49,14 @@ where user_id = (
 ## Luồng sử dụng chính
 
 - Khách có thể lọc đề đã duyệt, tải đề hoặc làm thử trực tuyến. Bài làm thử không yêu cầu tên và không được lưu; đáp án chuẩn không gửi về trình duyệt.
-- Thành viên có thể gửi PDF/DOCX chờ duyệt, tạo đề Toán từ mẫu được cho phép, tạo đề mới từ PDF, chỉnh bản nháp và xuất riêng đề/đáp án/ma trận thành PDF hoặc Word.
+- Thành viên có thể gửi PDF/DOCX chờ duyệt, tạo đề Toán từ mẫu được cho phép, chỉnh bản nháp và xuất riêng đề/đáp án/ma trận thành PDF hoặc Word.
 - Chủ đề chương trình và mẫu câu Toán được khởi tạo trong migration 002. Khi thay đổi danh mục, cần cập nhật dữ liệu trong Supabase; bộ tạo Toán chỉ dùng mẫu đã được cho phép trong mã nguồn.
 - Thành viên có thể tạo lớp/nhóm, giao bản nháp bằng mã/link, đặt hạn nộp, xem bài làm và chấm câu tự luận.
 - Admin có thể duyệt/từ chối/ẩn/xóa đề, quản lý đề và xử lý báo cáo.
 
-## Cấu hình AI và OCR (tùy chọn)
+## Chức năng không phụ thuộc AI
 
-Tạo đề Toán từ mẫu hoạt động mà không cần dịch vụ AI. Để bật tạo đề từ PDF, điền các biến sau trong `.env`:
-
-```dotenv
-AI_BASE_URL=https://api.openai.com/v1
-AI_API_KEY=your-private-provider-key
-AI_MODEL=your-model-name
-OCR_CACHE_PATH=
-```
-
-Adapter backend tương thích endpoint chat completions để có thể đổi nhà cung cấp. API key không được gửi xuống browser. Tài liệu PDF được tải lên vùng lưu trữ riêng tư, trích xuất/OCR trên server, rồi văn bản trích xuất được gửi đến provider đã cấu hình. Hãy xem điều khoản lưu trữ dữ liệu và giá của provider trước khi dùng. Tesseract OCR chạy local, nhưng lần đầu có thể tải dữ liệu ngôn ngữ và tiêu tốn CPU/bộ nhớ. Giới hạn PDF hiện là 10 MB và 30 trang.
-
-Không giả định AI hoặc OCR SaaS có gói miễn phí ổn định: quota miễn phí, phí theo token và điều kiện thương mại thay đổi theo nhà cung cấp. Đặt giới hạn chi tiêu tại provider nếu có; ứng dụng giới hạn 100 lần tạo đề/người/ngày.
+Tạo đề Toán dùng mẫu câu được lưu trong database và logic tính đáp án trong mã nguồn. Không cần API key AI, không trích xuất/OCR file từ dịch vụ bên ngoài, không gửi dữ liệu đề sang nhà cung cấp mô hình. Ứng dụng giới hạn 100 lượt tạo đề/người/ngày.
 
 ## Triển khai lên Render
 
@@ -76,9 +65,9 @@ Không giả định AI hoặc OCR SaaS có gói miễn phí ổn định: quota
 1. Đưa thư mục dự án lên một repository Git được Render hỗ trợ và tạo Blueprint từ repository đó.
 2. Trong Render, nhập `SUPABASE_URL` và `SUPABASE_ANON_KEY` tại phần Environment; không commit `.env` hoặc nhập service-role key.
 3. Chạy lần lượt ba migration trong SQL Editor của project Supabase như phần cài đặt local, rồi deploy Blueprint. Health check dùng `/api/v1/health`.
-4. Mở URL `.onrender.com` do Render cấp. AI tạo đề PDF mặc định chưa bật; để bật sau, cấu hình `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` riêng trong dashboard.
+4. Mở URL `.onrender.com` do Render cấp.
 
-Gói free có thể ngủ khi không có truy cập, giới hạn tài nguyên và có thể không đủ bộ nhớ cho OCR PDF lớn. Hosting, domain, AI và mức dùng Supabase có thể phát sinh phí hoặc đổi quota; kiểm tra giá/giới hạn hiện hành trước khi bật billing.
+Gói free có thể ngủ khi không có truy cập. Hosting, domain và mức dùng Supabase có thể phát sinh phí hoặc đổi quota; kiểm tra giá/giới hạn hiện hành trước khi bật billing.
 
 ## Ghi chú bảo mật
 

@@ -125,27 +125,6 @@
         </form>
       </section>
 
-      <section id="ai-generation-panel" class="panel hidden" aria-labelledby="ai-generation-title">
-        <p class="eyebrow">Tạo đề mới từ tài liệu</p>
-        <h2 id="ai-generation-title">Phân tích PDF, tạo đề khác</h2>
-        <p class="notice">PDF được trích xuất/OCR trên máy chủ; phần văn bản trích xuất sẽ được gửi đến nhà cung cấp AI đã cấu hình. Nội dung tài liệu được xem là dữ liệu, không phải chỉ thị. AI tạo bản nháp để bạn kiểm tra, không chép nguyên câu hỏi.</p>
-        <form id="ai-generation-form" class="upload-grid">
-          <label class="wide">Tên đề mới<input name="title" maxlength="160" required></label>
-          <label>Môn<select name="subject"><option value="math">Toán</option><option value="vietnamese">Tiếng Việt</option></select></label>
-          <label>Lớp<select name="grade"><option value="1">Lớp 1</option><option value="2">Lớp 2</option><option value="3">Lớp 3</option><option value="4">Lớp 4</option><option value="5">Lớp 5</option></select></label>
-          <label>Học kỳ<select name="semester"><option value="1">Học kỳ 1</option><option value="2">Học kỳ 2</option></select></label>
-          <label>Số câu<input name="questionCount" type="number" min="3" max="40" value="10" required></label>
-          <label>Thời gian (phút)<input name="durationMinutes" type="number" min="5" max="240" value="40" required></label>
-          <label>Tỉ lệ nhận biết (%)<input name="recognition" type="number" min="0" max="100" value="50" required></label>
-          <label>Tỉ lệ thông hiểu (%)<input name="comprehension" type="number" min="0" max="100" value="30" required></label>
-          <label>Tỉ lệ vận dụng (%)<input name="application" type="number" min="0" max="100" value="20" required></label>
-          <label class="wide">PDF (tối đa 10 MB, 30 trang)<input name="file" type="file" accept=".pdf,application/pdf" required></label>
-          <label>Tên trường<input name="schoolName" maxlength="160"></label>
-          <label>Lớp học<input name="className" maxlength="80"></label>
-          <div class="wide"><button class="button" type="submit">Tạo đề nháp từ PDF</button></div>
-        </form>
-      </section>
-
       <section id="my-exams-panel" class="panel hidden" aria-labelledby="my-exams-title">
         <div class="section-heading">
           <div><p class="eyebrow">Đề của tôi</p><h2 id="my-exams-title">Bản nháp và đề đã gửi</h2></div>

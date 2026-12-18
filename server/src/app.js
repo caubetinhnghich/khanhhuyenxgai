@@ -6,18 +6,15 @@ const { createAuthMiddleware } = require('./middleware/auth');
 const { createAdminRouter } = require('./routes/admin');
 const { createAuthRouter } = require('./routes/auth');
 const { createExamRouter } = require('./routes/exams');
-const { createAiGenerationRouter } = require('./routes/ai-generation');
 const { createCurriculumRouter } = require('./routes/curriculum');
 const { createGenerationRouter } = require('./routes/generation');
 const { createClassAssignmentRouter } = require('./routes/classes-assignments');
 const { createSupabaseClients } = require('./supabase');
-const { createAIProvider } = require('./services/ai-provider');
 
 function createApp({ config, logger = console }) {
   const app = express();
   const clients = createSupabaseClients(config);
   const auth = createAuthMiddleware(clients);
-  const provider = createAIProvider(config);
   const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -79,20 +76,11 @@ function createApp({ config, logger = console }) {
     studentLimiter,
     logger,
   }));
-  app.use('/api/v1/generation', createAiGenerationRouter({
-    auth,
-    provider,
-    generationLimiter,
-    uploadLimitBytes: config.uploadLimitBytes,
-    logger,
-    ocrCachePath: config.ocrCachePath,
-  }));
   app.use('/api/v1/generation', createGenerationRouter({ auth, generationLimiter, logger }));
   app.use('/api/v1/admin', createAdminRouter({ auth, logger }));
   app.use('/api/v1', createClassAssignmentRouter({
     auth,
     publicClient: clients.publicClient,
-    provider,
     studentLimiter,
     logger,
   }));

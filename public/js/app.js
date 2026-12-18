@@ -35,7 +35,6 @@ function setSignedIn(profile) {
   document.querySelector('#auth-panel').classList.add('hidden');
   document.querySelector('#member-panel').classList.remove('hidden');
   document.querySelector('#generation-panel').classList.remove('hidden');
-  document.querySelector('#ai-generation-panel').classList.remove('hidden');
   document.querySelector('#my-exams-panel').classList.remove('hidden');
   document.querySelector('#classes-panel').classList.remove('hidden');
   document.querySelector('#member-greeting').textContent = `Xin chào ${profile.display_name || ''}`;
@@ -54,7 +53,6 @@ function setSignedOut() {
   document.querySelector('#logout').classList.add('hidden');
   document.querySelector('#member-panel').classList.add('hidden');
   document.querySelector('#generation-panel').classList.add('hidden');
-  document.querySelector('#ai-generation-panel').classList.add('hidden');
   document.querySelector('#my-exams-panel').classList.add('hidden');
   document.querySelector('#classes-panel').classList.add('hidden');
   document.querySelector('#admin-panel').classList.add('hidden');
@@ -428,17 +426,6 @@ async function openPreview(examId) {
           showMessage(error.message, true);
         }
       }));
-      if (data.generationJobId) {
-        actions.append(createButton('Tạo lại câu này', async () => {
-          try {
-            await api(`/generation/jobs/${encodeURIComponent(data.generationJobId)}/questions/${encodeURIComponent(question.id)}/regenerate`, { method: 'POST' });
-            showMessage(`Đã tạo lại câu ${question.sequence_number}.`);
-            await openPreview(data.exam.id);
-          } catch (error) {
-            showMessage(error.message, true);
-          }
-        }, true));
-      }
       editor.append(prompt);
       if (question.question_type === 'multiple_choice') editor.append(choices, choicesEditor);
       editor.append(answerLabel, explanationLabel, actions);
@@ -865,44 +852,6 @@ document.querySelector('#math-generation-form').addEventListener('submit', async
     });
     form.reset();
     showMessage(result.message);
-    await loadMyExams();
-    await openPreview(result.examId);
-  } catch (error) {
-    showMessage(error.message, true);
-  }
-});
-
-document.querySelector('#ai-generation-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const formData = new FormData(form);
-  const file = formData.get('file');
-  if (!file || file.size === 0) {
-    showMessage('Hãy chọn một tệp PDF.', true);
-    return;
-  }
-  if (file.size > 10 * 1024 * 1024) {
-    showMessage('Tệp PDF vượt quá giới hạn 10 MB.', true);
-    return;
-  }
-  const values = formValues(form);
-  for (const field of ['recognition', 'comprehension', 'application', 'schoolName', 'className']) {
-    formData.delete(field);
-  }
-  formData.set('levelDistribution', JSON.stringify({
-    recognition: Number(values.recognition),
-    comprehension: Number(values.comprehension),
-    application: Number(values.application),
-  }));
-  formData.set('header', JSON.stringify({
-    schoolName: values.schoolName || '',
-    className: values.className || '',
-    timeLimit: `${values.durationMinutes} phút`,
-  }));
-  try {
-    const result = await api('/generation/jobs', { method: 'POST', body: formData });
-    form.reset();
-    showMessage(`${result.message} Đã đọc ${result.sourcePages} trang, OCR ${result.ocrPages} trang.`);
     await loadMyExams();
     await openPreview(result.examId);
   } catch (error) {
